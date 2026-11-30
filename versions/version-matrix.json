@@ -115,7 +115,7 @@
       "template": "calendar-26",
       "loaders": {
         "neoforge": { "path": "versions/26.2-neoforge", "neoVersion": "26.2.0.95", "neoVersionRange": "[26.1,)", "artifact": "palas-item-clear-26.2-neoforge" },
-        "fabric": { "path": "versions/26.2-fabric", "loaderVersion": "0.19.3", "loomVersion": "1.17.13", "fabricApi": "0.154.2+26.2", "artifact": "palas-item-clear-26.2-fabric" },
+        "fabric": { "path": "versions/26.2-fabric", "loaderVersion": "0.19.3", "loomVersion": "1.17-SNAPSHOT", "fabricApi": "0.154.2+26.2", "artifact": "palas-item-clear-26.2-fabric" },
         "forge": { "path": "versions/26.2-forge", "forgeVersion": "65.1.5", "loaderVersionRange": "[62,)", "artifact": "palas-item-clear-26.2-forge" }
       }
     },
