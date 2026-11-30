@@ -31,6 +31,9 @@ Every row below is a separate release artifact. Install the JAR that matches bot
 | 26.1-26.2 | 26.2 | Forge 62.x-65.x | 25 | none | `26.2-forge` | Supported |
 | 26.1-26.2 | 26.2 | Fabric 0.19.x | 25 | Fabric API | `26.2-fabric` | Supported |
 | 26.1-26.2 | 26.2 | NeoForge 26.1.x-26.2.x | 25 | none | `26.2-neoforge` | Supported |
+| 26.3 | 26.3 | Forge 66.x | 25 | none | `26.3-forge` | Supported |
+| 26.3 | 26.3 | Fabric 0.19.3+ | 25 | Fabric API | `26.3-fabric` | Supported |
+| 26.3 | 26.3 | NeoForge 26.3.x | 25 | none | `26.3-neoforge` | Supported |
 
 Metadata version ranges cover every patch inside each band. Forge splits 1.21.5-1.21.8 in two because Forge 56 (1.21.6) moved to EventBus 7, which is incompatible with Forge 55. Each loader's minimum version matches the oldest Minecraft patch of the band. A successful load outside these rows does not imply support.
 
@@ -42,7 +45,7 @@ NeoForge 20.4.0-20.4.247 cannot open any container for vanilla clients, vanilla 
 - Artifact names use `palas-item-clear-<minecraft>-<loader>-<mod-version>.jar`.
 - Source and development-shadow JARs are build outputs, not server release artifacts.
 - Release JARs are built with stable file ordering and without source timestamps.
-- A Git tag matching `v<mod-version>` triggers the release workflow after all required builds and dedicated-server smoke tests pass.
+- A Git tag matching `v<mod-version>` triggers the release workflow after every band builds and the packaged JARs pass the artifact check. The dedicated-server smoke test runs on demand (`workflow_dispatch`, one job per band) and is part of the release checklist.
 
 ## Configuration reference
 

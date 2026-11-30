@@ -2,6 +2,16 @@
 
 All notable changes to Pala's Item Clear are documented in this file.
 
+## [0.1.3] - 2026-11-30
+
+### Added
+
+- Minecraft 26.3 support: `26.3-forge` (Forge 66), `26.3-fabric` (Fabric API for 26.3), and `26.3-neoforge` (NeoForge 26.3).
+
+### Changed
+
+- The `26.2-*` artifacts are now built against stable NeoForge 26.2.0.95 and Forge 65.1.5 instead of NeoForge 26.2.0.8-beta and Forge 65.0.1. Their metadata ranges are unchanged: Minecraft 26.1-26.2, Forge 62 or newer, NeoForge 26.1 or newer.
+
 ## [0.1.2] - 2026-10-30
 
 ### Fixed

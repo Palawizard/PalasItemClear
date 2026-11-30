@@ -26,7 +26,7 @@ if (-not $band) { throw "Unknown version band '$BandId'." }
 $loaderConfig = $band.loaders.$Loader
 if (-not $loaderConfig) { throw "Loader '$Loader' is not defined for band '$BandId'." }
 
-$modVersion = '0.1.2'
+$modVersion = '0.1.3'
 $architecturyVersion = '9.2.14'
 $rconPassword = 'palasitemclear-smoke'
 $cacheRoot = Join-Path $projectRoot 'build\prod-smoke'
@@ -130,8 +130,12 @@ function Install-InstallerServer {
     $installer = Join-Path $cacheRoot "_installers\$(Split-Path -Leaf $Url)"
     Get-File $Url $installer
     Write-Host "  installServer ($BandId/$Loader)..."
-    & $JavaExe '-jar' $installer '--installServer' $serverDir *> (Join-Path $serverDir 'install.log')
-    if ($LASTEXITCODE -ne 0) { throw "installServer failed (see install.log)." }
+    $installLog = Join-Path $serverDir 'install.log'
+    & $JavaExe '-jar' $installer '--installServer' $serverDir *> $installLog
+    if ($LASTEXITCODE -ne 0) {
+        Get-Content -LiteralPath $installLog -Tail 40 -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "    $_" }
+        throw "installServer failed (see install.log)."
+    }
 }
 
 function Get-ArgsFile {

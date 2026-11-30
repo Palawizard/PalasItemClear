@@ -9,7 +9,7 @@ Use this for the Modrinth "summary" and the CurseForge "summary" fields (both ar
 single-line). Under 256 characters.
 
 ```text
-Server-side item cleaner that removes dropped items on a timer with colored warnings, powerful filters, and a recovery bin to undo mistakes. A modern, configurable ClearLag alternative for Forge, Fabric, and NeoForge from Minecraft 1.20.1 to 26.2.
+Server-side item cleaner that removes dropped items on a timer with colored warnings, powerful filters, and a recovery bin to undo mistakes. A modern, configurable ClearLag alternative for Forge, Fabric, and NeoForge from Minecraft 1.20.1 to 26.3.
 ```
 
 ## Full description (Modrinth / CurseForge body)
@@ -22,7 +22,7 @@ apply headings/lists. This body leads with the primary keywords for search ranki
 
 ![Colored chat warnings counting down before a clear, then a "Cleared 7 dropped items" confirmation](https://raw.githubusercontent.com/Palawizard/PalasItemClear/main/docs/assets/screen%201.png)
 
-**Pala's Item Clear** is a lightweight, **server-side** mod that automatically **clears dropped items** on your Minecraft server to **reduce lag** and keep the ground clean. It is a modern, fully configurable alternative to classic **clear-lag / ClearLagg** mods, and it runs on **Forge, Fabric, and NeoForge** across every Minecraft version from **1.20.1 to 26.2**.
+**Pala's Item Clear** is a lightweight, **server-side** mod that automatically **clears dropped items** on your Minecraft server to **reduce lag** and keep the ground clean. It is a modern, fully configurable alternative to classic **clear-lag / ClearLagg** mods, and it runs on **Forge, Fabric, and NeoForge** across every Minecraft version from **1.20.1 to 26.3**.
 
 Players do **not** need to install anything: the mod is server-side only, and vanilla clients can connect normally.
 
@@ -49,7 +49,7 @@ Players do **not** need to install anything: the mod is server-side only, and va
 
 ## Compatibility
 
-Separate, individually tested builds for Forge, Fabric, and NeoForge, covering every Minecraft band from 1.20.1 to 26.2 with no gaps. Download the file that matches your Minecraft version and loader. Fabric builds require Fabric API.
+Separate, individually tested builds for Forge, Fabric, and NeoForge, covering every Minecraft band from 1.20.1 to 26.3 with no gaps. Download the file that matches your Minecraft version and loader. Fabric builds require Fabric API.
 
 ## Keywords
 
@@ -64,7 +64,7 @@ clear items, clear lag, clearlag, clearlagg, item cleaner, dropped item removal,
 - Environment: **Server** (client: unsupported / not required)
 - Loaders: **Forge, Fabric, NeoForge**
 - Categories: **Management**, **Utility** (not **Optimization**: that tag is for mods that improve performance transparently without changing gameplay; clearing dropped items alters world state, so Modrinth moderation classifies it as Utility/Management)
-- Game versions: 1.20.1 through 26.2 (tag each supported band)
+- Game versions: 1.20.1 through 26.3 (tag each supported band)
 - License: **MIT**
 - Links: Source and Issues -> this GitHub repository
 
@@ -72,7 +72,7 @@ clear items, clear lag, clearlag, clearlagg, item cleaner, dropped item removal,
 
 - Categories: **Server Utility**, **Miscellaneous**
 - Environment / Mod loader: **Forge, Fabric, NeoForge**
-- Game versions: 1.20.1 through 26.2
+- Game versions: 1.20.1 through 26.3
 - License: **MIT**
 
 ## GitHub discoverability
@@ -80,7 +80,7 @@ clear items, clear lag, clearlag, clearlagg, item cleaner, dropped item removal,
 Repository description:
 
 ```text
-Server-side Minecraft mod that clears dropped items to reduce lag, with warnings, filters, and a recovery bin. Forge, Fabric, and NeoForge, 1.20.1 to 26.2.
+Server-side Minecraft mod that clears dropped items to reduce lag, with warnings, filters, and a recovery bin. Forge, Fabric, and NeoForge, 1.20.1 to 26.3.
 ```
 
 Repository topics:

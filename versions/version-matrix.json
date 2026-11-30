@@ -1,5 +1,5 @@
 {
-  "policy": "Each band compiles against the newest Minecraft patch in its range. For every loader, metadata version ranges must cover every patch between 1.20.1 and 26.2 with no gaps or overlaps; a band may omit a loader that another band covers.",
+  "policy": "Each band compiles against the newest Minecraft patch in its range. For every loader, metadata version ranges must cover every patch between 1.20.1 and 26.3 with no gaps or overlaps; a band may omit a loader that another band covers.",
   "bands": [
     {
       "id": "1.20.1",
@@ -114,9 +114,21 @@
       "java": 25,
       "template": "calendar-26",
       "loaders": {
-        "neoforge": { "path": "versions/26.2-neoforge", "neoVersion": "26.2.0.8-beta", "neoVersionRange": "[26.1,)", "artifact": "palas-item-clear-26.2-neoforge" },
-        "fabric": { "path": "versions/26.2-fabric", "loaderVersion": "0.19.3", "loomVersion": "1.17.13", "fabricApi": "0.154.2+26.2", "artifact": "palas-item-clear-26.2-fabric" },
-        "forge": { "path": "versions/26.2-forge", "forgeVersion": "65.0.1", "loaderVersionRange": "[62,)", "artifact": "palas-item-clear-26.2-forge" }
+        "neoforge": { "path": "versions/26.2-neoforge", "neoVersion": "26.2.0.95", "neoVersionRange": "[26.1,)", "artifact": "palas-item-clear-26.2-neoforge" },
+        "fabric": { "path": "versions/26.2-fabric", "loaderVersion": "0.19.3", "loomVersion": "1.17.21", "fabricApi": "0.154.0+26.2", "artifact": "palas-item-clear-26.2-fabric" },
+        "forge": { "path": "versions/26.2-forge", "forgeVersion": "65.1.5", "loaderVersionRange": "[62,)", "artifact": "palas-item-clear-26.2-forge" }
+      }
+    },
+    {
+      "id": "26.3",
+      "compileTarget": "26.3",
+      "minecraftRange": "[26.3,26.4)",
+      "java": 25,
+      "template": "calendar-26",
+      "loaders": {
+        "neoforge": { "path": "versions/26.3-neoforge", "neoVersion": "26.3.0.118", "neoVersionRange": "[26.3,)", "artifact": "palas-item-clear-26.3-neoforge" },
+        "fabric": { "path": "versions/26.3-fabric", "loaderVersion": "0.20.1", "loomVersion": "1.17.21", "fabricApi": "0.167.0+26.3", "artifact": "palas-item-clear-26.3-fabric" },
+        "forge": { "path": "versions/26.3-forge", "forgeVersion": "66.1.9", "loaderVersionRange": "[66,)", "artifact": "palas-item-clear-26.3-forge" }
       }
     }
   ]

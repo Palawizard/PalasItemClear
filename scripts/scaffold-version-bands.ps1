@@ -18,7 +18,10 @@ $skipPaths = @(
     'versions/1.21.1-neoforge',
     'versions/26.2-neoforge',
     'versions/26.2-fabric',
-    'versions/26.2-forge'
+    'versions/26.2-forge',
+    'versions/26.3-neoforge',
+    'versions/26.3-fabric',
+    'versions/26.3-forge'
 )
 
 function Write-Utf8NoBom {
@@ -279,7 +282,7 @@ java_release=$($Band.java)
 
 mod_id=palasitemclear
 mod_name=Pala's Item Clear
-mod_version=0.1.2
+mod_version=0.1.3
 mod_group_id=net.palasitemclear
 mod_license=MIT
 "@
@@ -307,7 +310,7 @@ loom_version=$($Loader.loomVersion)
 filter_tier=$filterTier
 java_release=$($Band.java)
 
-mod_version=0.1.2
+mod_version=0.1.3
 maven_group=net.palasitemclear
 fabric_api_version=$($Loader.fabricApi)
 yarn_mappings=$($Loader.yarnMappings)
@@ -338,7 +341,7 @@ filter_tier=$filterTier
 null_thrower=true
 java_release=$($Band.java)
 
-mod_version=0.1.2
+mod_version=0.1.3
 mod_group_id=net.palasitemclear
 mod_id=palasitemclear
 mod_name=Pala's Item Clear
