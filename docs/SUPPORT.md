@@ -32,7 +32,7 @@ Every row below is a separate release artifact. Install the JAR that matches bot
 | 26.1-26.2 | 26.2 | Fabric 0.19.x | 25 | Fabric API | `26.2-fabric` | Supported |
 | 26.1-26.2 | 26.2 | NeoForge 26.1.x-26.2.x | 25 | none | `26.2-neoforge` | Supported |
 | 26.3 | 26.3 | Forge 66.x | 25 | none | `26.3-forge` | Supported |
-| 26.3 | 26.3 | Fabric 0.20.x | 25 | Fabric API | `26.3-fabric` | Supported |
+| 26.3 | 26.3 | Fabric 0.19.3+ | 25 | Fabric API | `26.3-fabric` | Supported |
 | 26.3 | 26.3 | NeoForge 26.3.x | 25 | none | `26.3-neoforge` | Supported |
 
 Metadata version ranges cover every patch inside each band. Forge splits 1.21.5-1.21.8 in two because Forge 56 (1.21.6) moved to EventBus 7, which is incompatible with Forge 55. Each loader's minimum version matches the oldest Minecraft patch of the band. A successful load outside these rows does not imply support.
