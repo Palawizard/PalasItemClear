@@ -126,6 +126,15 @@ jobs:
           - label: Minecraft 26.2 NeoForge
             path: versions/26.2-neoforge
             artifact: palas-item-clear-26.2-neoforge
+          - label: Minecraft 26.3 Fabric
+            path: versions/26.3-fabric
+            artifact: palas-item-clear-26.3-fabric
+          - label: Minecraft 26.3 Forge
+            path: versions/26.3-forge
+            artifact: palas-item-clear-26.3-forge
+          - label: Minecraft 26.3 NeoForge
+            path: versions/26.3-neoforge
+            artifact: palas-item-clear-26.3-neoforge
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
@@ -287,6 +296,7 @@ jobs:
           - { label: '1.21.9-1.21.10', target: '1.21.10', gameVersions: '1.21.9, 1.21.10' }
           - { label: '1.21.11', target: '1.21.11', gameVersions: '1.21.11' }
           - { label: '26.1-26.2', target: '26.2', gameVersions: '26.1, 26.1.1, 26.1.2, 26.2' }
+          - { label: '26.3', target: '26.3', gameVersions: '26.3' }
     steps:
       - name: Check out repository
         if: ${{ !matrix.band.loaders || contains(matrix.band.loaders, matrix.loader) }}
