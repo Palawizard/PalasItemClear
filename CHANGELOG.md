@@ -10,7 +10,7 @@ All notable changes to Pala's Item Clear are documented in this file.
 
 ### Changed
 
-- The `26.2-*` artifacts are now built against stable NeoForge 26.2.0.95 and Forge 65.1.5 instead of NeoForge 26.2.0.8-beta and Forge 65.0.1. They still load on Minecraft 26.1-26.2 with the same loader versions as before.
+- The `26.2-*` artifacts are now built against stable NeoForge 26.2.0.95 and Forge 65.1.5 instead of NeoForge 26.2.0.8-beta and Forge 65.0.1. Their metadata ranges are unchanged: Minecraft 26.1-26.2, Forge 62 or newer, NeoForge 26.1 or newer.
 
 ## [0.1.2] - 2026-10-30
 
