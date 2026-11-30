@@ -10,6 +10,9 @@
    .\scripts\prod-smoke-all.ps1
    .\scripts\check-release-artifacts.ps1 -SkipBuild
    ```
+   The scripts need Windows. From another system, run the workflow by hand instead
+   (`gh workflow run ci.yml --ref <branch>`): it builds every band, checks the JARs, and
+   smoke-tests each band on Windows runners.
 5. Confirm `docs/SUPPORT.md` matches the shipped bands and loaders.
 6. Bump `mod_version` in the root and every band `gradle.properties`, in `scripts/prod-smoke.ps1`, and in the templates of `scripts/scaffold-version-bands.ps1` (the release job checks the tag against the root value).
 7. Tag the release: `git tag v<version>` and push the tag.
