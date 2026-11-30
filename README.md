@@ -146,7 +146,7 @@ Every clear runs on the server thread and only iterates loaded server levels.
 
 `prod-smoke-all.ps1` installs each loader's real dedicated server, drops the packaged JAR plus companions, and asserts the item clearing scheduler starts and stops on every supported band.
 
-The scripts need Windows. The CI workflow runs the same checks with one job per band (`gh workflow run ci.yml --ref <branch>`).
+The scripts need Windows. The CI workflow runs the same checks on GitHub runners, with the real-server smoke split into one job per band (`gh workflow run ci.yml --ref <branch>`).
 
 ## Contributing and releases
 
