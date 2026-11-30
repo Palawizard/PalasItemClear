@@ -12,6 +12,8 @@
 [![CI](https://github.com/Palawizard/PalasItemClear/actions/workflows/ci.yml/badge.svg)](https://github.com/Palawizard/PalasItemClear/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+Status: feature-complete; maintained for bug fixes and new Minecraft versions.
+
 [Features](#features) | [Installation](#installation) | [Configuration](#configuration) | [Commands](#commands) | [Compatibility](#compatibility) | [Verification](#verification)
 
 <p align="center">
@@ -53,7 +55,7 @@
 
 ## Installation
 
-1. Download the JAR that matches both your Minecraft version band and server loader from [GitHub Releases](https://github.com/Palawizard/PalasItemClear/releases).
+1. Download the JAR that matches both your Minecraft version band and server loader from [Modrinth](https://modrinth.com/mod/palas-item-clear), [CurseForge](https://www.curseforge.com/minecraft/mc-mods/palas-item-clear), or [GitHub Releases](https://github.com/Palawizard/PalasItemClear/releases).
 2. Place it in the server `mods` folder.
 3. Install any companion mods listed for that line in [docs/SUPPORT.md](docs/SUPPORT.md) (Fabric lines require Fabric API).
 4. Start the server once to generate `config/palasitemclear.json`.
@@ -126,7 +128,7 @@ Every clear runs on the server thread and only iterates loaded server levels.
 | Layer | Technology |
 | --- | --- |
 | Language | Java 17, 21, and 25 depending on the Minecraft line |
-| Build | Gradle 8.12 with per-band toolchains |
+| Build | Gradle 8.12, or 9.5.1 for 1.21.11 Forge and the 26.x bands, with per-band toolchains |
 | Loaders | Forge, Fabric, and NeoForge |
 | 1.20.1 line | Architectury Loom over a shared core |
 | Version bands | Standalone per-loader projects from 1.20.1 to 26.3 |
@@ -143,6 +145,8 @@ Every clear runs on the server thread and only iterates loaded server levels.
 ```
 
 `prod-smoke-all.ps1` installs each loader's real dedicated server, drops the packaged JAR plus companions, and asserts the item clearing scheduler starts and stops on every supported band.
+
+The scripts need Windows. The CI workflow runs the same checks with one job per band (`gh workflow run ci.yml --ref <branch>`).
 
 ## Contributing and releases
 
