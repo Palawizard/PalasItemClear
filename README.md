@@ -6,7 +6,7 @@
 
 ### Periodically clear dropped items on your Minecraft server, with warnings and a recovery bin
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1%20to%2026.2-62B47A?logo=minecraft&logoColor=white)](docs/SUPPORT.md)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1%20to%2026.3-62B47A?logo=minecraft&logoColor=white)](docs/SUPPORT.md)
 [![Loaders](https://img.shields.io/badge/Loaders-Forge%20%7C%20Fabric%20%7C%20NeoForge-2d6a4f)](docs/SUPPORT.md)
 [![Java](https://img.shields.io/badge/Java-17%20%7C%2021%20%7C%2025-orange?logo=openjdk&logoColor=white)](docs/SUPPORT.md)
 [![CI](https://github.com/Palawizard/PalasItemClear/actions/workflows/ci.yml/badge.svg)](https://github.com/Palawizard/PalasItemClear/actions/workflows/ci.yml)
@@ -48,7 +48,7 @@
 ### Compatibility
 
 - Separate, real-server-verified artifacts for Forge, Fabric, and NeoForge
-- Every Minecraft band from 1.20.1 to 26.2, with no gaps or overlaps
+- Every Minecraft band from 1.20.1 to 26.3, with no gaps or overlaps
 - Server-side only; vanilla clients can still connect
 
 ## Installation
@@ -92,7 +92,7 @@ All commands require permission level 2.
 
 ## Compatibility
 
-Pala's Item Clear ships a separate artifact for every Minecraft version band and loader, from 1.20.1 through 26.2. Metadata ranges cover every patch with no gaps or overlaps, so exactly one artifact matches any supported server.
+Pala's Item Clear ships a separate artifact for every Minecraft version band and loader, from 1.20.1 through 26.3. Metadata ranges cover every patch with no gaps or overlaps, so exactly one artifact matches any supported server.
 
 The full matrix, Java requirements, companion mods, and porting policy live in [docs/SUPPORT.md](docs/SUPPORT.md).
 
@@ -129,7 +129,7 @@ Every clear runs on the server thread and only iterates loaded server levels.
 | Build | Gradle 8.12 with per-band toolchains |
 | Loaders | Forge, Fabric, and NeoForge |
 | 1.20.1 line | Architectury Loom over a shared core |
-| Version bands | Standalone per-loader projects from 1.20.1 to 26.2 |
+| Version bands | Standalone per-loader projects from 1.20.1 to 26.3 |
 | Verification | JUnit unit tests and real-server smoke |
 | CI and releases | GitHub Actions matrix; artifacts published on `v*` tags |
 
@@ -157,4 +157,4 @@ Every clear runs on the server thread and only iterates loaded server levels.
 
 Distributed under the [MIT License](LICENSE).
 
-Pala's Item Clear | Server-side | Minecraft 1.20.1 to 26.2
+Pala's Item Clear | Server-side | Minecraft 1.20.1 to 26.3
