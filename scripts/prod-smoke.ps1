@@ -130,8 +130,12 @@ function Install-InstallerServer {
     $installer = Join-Path $cacheRoot "_installers\$(Split-Path -Leaf $Url)"
     Get-File $Url $installer
     Write-Host "  installServer ($BandId/$Loader)..."
-    & $JavaExe '-jar' $installer '--installServer' $serverDir *> (Join-Path $serverDir 'install.log')
-    if ($LASTEXITCODE -ne 0) { throw "installServer failed (see install.log)." }
+    $installLog = Join-Path $serverDir 'install.log'
+    & $JavaExe '-jar' $installer '--installServer' $serverDir *> $installLog
+    if ($LASTEXITCODE -ne 0) {
+        Get-Content -LiteralPath $installLog -Tail 40 -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "    $_" }
+        throw "installServer failed (see install.log)."
+    }
 }
 
 function Get-ArgsFile {
