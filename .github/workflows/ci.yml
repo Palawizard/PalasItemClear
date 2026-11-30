@@ -196,11 +196,30 @@ jobs:
         shell: pwsh
         run: ./scripts/check-release-artifacts.ps1 -ArtifactsRoot release
 
+  smoke-bands:
+    name: List bands for the dedicated-server smoke
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    outputs:
+      bands: ${{ steps.list.outputs.bands }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Read band ids from the version matrix
+        id: list
+        run: echo "bands=$(jq -c '[.bands[].id]' versions/version-matrix.json)" >> "$GITHUB_OUTPUT"
+
   smoke-all:
-    name: Dedicated servers (all bands, real JARs)
+    name: Dedicated servers (${{ matrix.band }}, real JARs)
+    needs: smoke-bands
     if: github.event_name == 'workflow_dispatch'
     runs-on: windows-latest
-    timeout-minutes: 180
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        band: ${{ fromJSON(needs.smoke-bands.outputs.bands) }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
@@ -221,10 +240,13 @@ jobs:
 
       # Installs each loader's real dedicated server, drops the packaged JAR plus
       # companions, boots it, and asserts the item clearing scheduler starts and stops.
-      # Heavy and network-bound, so it runs on demand rather than on every push.
-      - name: Smoke-test every supported band and loader on a real server
+      # Heavy and network-bound, so it runs on demand rather than on every push, with
+      # one job per band so the bands run in parallel.
+      - name: Smoke-test every loader of the band on a real server
         shell: pwsh
-        run: ./scripts/prod-smoke-all.ps1
+        env:
+          BAND: ${{ matrix.band }}
+        run: ./scripts/prod-smoke-all.ps1 -OnlyBands $env:BAND
 
   release:
     name: Publish GitHub release
