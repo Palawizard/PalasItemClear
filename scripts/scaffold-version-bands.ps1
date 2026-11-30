@@ -18,7 +18,10 @@ $skipPaths = @(
     'versions/1.21.1-neoforge',
     'versions/26.2-neoforge',
     'versions/26.2-fabric',
-    'versions/26.2-forge'
+    'versions/26.2-forge',
+    'versions/26.3-neoforge',
+    'versions/26.3-fabric',
+    'versions/26.3-forge'
 )
 
 function Write-Utf8NoBom {
