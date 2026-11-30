@@ -11,7 +11,7 @@
    .\scripts\check-release-artifacts.ps1 -SkipBuild
    ```
 5. Confirm `docs/SUPPORT.md` matches the shipped bands and loaders.
-6. Bump `mod_version` in `gradle.properties` if needed (the release job checks the tag matches it).
+6. Bump `mod_version` in the root and every band `gradle.properties`, in `scripts/prod-smoke.ps1`, and in the templates of `scripts/scaffold-version-bands.ps1` (the release job checks the tag against the root value).
 7. Tag the release: `git tag v<version>` and push the tag.
 
 Pushing a `v*` tag builds, packages, and attaches every artifact to a GitHub release,

@@ -45,7 +45,7 @@ NeoForge 20.4.0-20.4.247 cannot open any container for vanilla clients, vanilla 
 - Artifact names use `palas-item-clear-<minecraft>-<loader>-<mod-version>.jar`.
 - Source and development-shadow JARs are build outputs, not server release artifacts.
 - Release JARs are built with stable file ordering and without source timestamps.
-- A Git tag matching `v<mod-version>` triggers the release workflow after all required builds and dedicated-server smoke tests pass.
+- A Git tag matching `v<mod-version>` triggers the release workflow after every band builds and the packaged JARs pass the artifact check. The dedicated-server smoke test runs on demand (`workflow_dispatch`, one job per band) and is part of the release checklist.
 
 ## Configuration reference
 
