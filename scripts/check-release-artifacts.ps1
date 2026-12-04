@@ -28,6 +28,32 @@ function Get-ReleaseJar {
         Where-Object { $_.Name -notmatch '-(sources|dev-shadow)\.jar$' })
 }
 
+function Assert-PackMetadata {
+    param([System.IO.FileInfo]$Jar)
+
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $zip = [System.IO.Compression.ZipFile]::OpenRead($Jar.FullName)
+    try {
+        $reader = New-Object System.IO.StreamReader($zip.GetEntry('pack.mcmeta').Open())
+        try { $text = $reader.ReadToEnd() } finally { $reader.Dispose() }
+    } finally {
+        $zip.Dispose()
+    }
+
+    try { $pack = ($text | ConvertFrom-Json).pack }
+    catch { throw "$($Jar.Name) has a pack.mcmeta that is not valid JSON: $($_.Exception.Message)" }
+
+    if (-not $pack -or -not $pack.description) {
+        throw "$($Jar.Name) has a pack.mcmeta without pack.description."
+    }
+    # Minecraft 1.21.9 replaced pack_format with min_format/max_format.
+    $hasLegacyFormat = $null -ne $pack.pack_format
+    $hasFormatRange = ($null -ne $pack.min_format) -and ($null -ne $pack.max_format)
+    if (-not $hasLegacyFormat -and -not $hasFormatRange) {
+        throw "$($Jar.Name) has a pack.mcmeta without pack_format or min_format/max_format."
+    }
+}
+
 function Assert-ReleaseJar {
     param(
         [string]$Label,
@@ -55,6 +81,10 @@ function Assert-ReleaseJar {
 
     if ($jar.Length -lt 10KB) {
         throw "$($jar.Name) is unexpectedly small."
+    }
+
+    if ($entries -contains 'pack.mcmeta') {
+        Assert-PackMetadata -Jar $jar
     }
 
     Write-Host "$Label artifact verified: $($jar.Name) ($($jar.Length) bytes)"

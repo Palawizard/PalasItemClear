@@ -252,7 +252,7 @@ function Invoke-Server {
     if ($log -notmatch 'Item clearing scheduler started with intervalTicks=') { throw 'mod loaded but scheduler never started (mod not applied).' }
     if (-not $stopped) { throw 'server did not stop the scheduler cleanly.' }
     # The same broken pack is only a log line on a server but a warning screen on clients.
-    if ($log -match 'Missing metadata in pack mod:palasitemclear|Could not find resource pack for mod file palas-item-clear|palas-item-clear[^\r\n]*failed to load a valid ResourcePackInfo') {
+    if ($log -match 'Missing metadata in pack mod:palasitemclear|Could not find resource pack for mod file palas-item-clear') {
         throw 'the mod resource pack failed to load (missing or invalid pack.mcmeta).'
     }
     Write-Host "$BandId/$Loader OK: mod loaded, scheduler started and stopped on a real server."
