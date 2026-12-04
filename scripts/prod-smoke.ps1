@@ -26,7 +26,7 @@ if (-not $band) { throw "Unknown version band '$BandId'." }
 $loaderConfig = $band.loaders.$Loader
 if (-not $loaderConfig) { throw "Loader '$Loader' is not defined for band '$BandId'." }
 
-$modVersion = '0.1.3'
+$modVersion = '0.1.4'
 $architecturyVersion = '9.2.14'
 $rconPassword = 'palasitemclear-smoke'
 $cacheRoot = Join-Path $projectRoot 'build\prod-smoke'
@@ -251,6 +251,10 @@ function Invoke-Server {
     if (-not $started) { throw "did not reach 'Done! For help'.`n$((Get-Content -LiteralPath $stderr -Tail 30 -ErrorAction SilentlyContinue) -join [Environment]::NewLine)" }
     if ($log -notmatch 'Item clearing scheduler started with intervalTicks=') { throw 'mod loaded but scheduler never started (mod not applied).' }
     if (-not $stopped) { throw 'server did not stop the scheduler cleanly.' }
+    # The same broken pack is only a log line on a server but a warning screen on clients.
+    if ($log -match 'Missing metadata in pack mod:palasitemclear|Could not find resource pack for mod file palas-item-clear') {
+        throw 'the mod resource pack failed to load (missing or invalid pack.mcmeta).'
+    }
     Write-Host "$BandId/$Loader OK: mod loaded, scheduler started and stopped on a real server."
 }
 

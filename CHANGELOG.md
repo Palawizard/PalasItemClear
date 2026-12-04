@@ -2,6 +2,12 @@
 
 All notable changes to Pala's Item Clear are documented in this file.
 
+## [0.1.4] - 2026-12-04
+
+### Fixed
+
+- Forge 1.20.2-26.3, NeoForge 1.20.1, and NeoForge 20.2-20.4.44 on Minecraft 1.20.2-1.20.4: the JARs had no `pack.mcmeta`, so the loader rejected the mod's resource pack. Clients stopped on a "Warning while loading mods" screen ("failed to load a valid ResourcePackInfo") and servers logged "Missing metadata in pack mod:palasitemclear". These JARs now ship a `pack.mcmeta`. Forge 1.20.1, Fabric, and NeoForge 20.4.45 and newer were not affected.
+
 ## [0.1.3] - 2026-11-30
 
 ### Added

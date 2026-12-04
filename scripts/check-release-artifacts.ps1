@@ -28,12 +28,45 @@ function Get-ReleaseJar {
         Where-Object { $_.Name -notmatch '-(sources|dev-shadow)\.jar$' })
 }
 
+function Assert-PackMetadata {
+    param(
+        [System.IO.FileInfo]$Jar,
+        [string]$CompileTarget
+    )
+
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $zip = [System.IO.Compression.ZipFile]::OpenRead($Jar.FullName)
+    try {
+        $reader = New-Object System.IO.StreamReader($zip.GetEntry('pack.mcmeta').Open())
+        try { $text = $reader.ReadToEnd() } finally { $reader.Dispose() }
+    } finally {
+        $zip.Dispose()
+    }
+
+    try { $pack = ($text | ConvertFrom-Json).pack }
+    catch { throw "$($Jar.Name) has a pack.mcmeta that is not valid JSON: $($_.Exception.Message)" }
+
+    if (-not $pack -or -not $pack.description) {
+        throw "$($Jar.Name) has a pack.mcmeta without pack.description."
+    }
+    # Minecraft 1.21.9 replaced pack_format with min_format/max_format and rejects a file
+    # that only declares a recent pack_format.
+    if ([version]$CompileTarget -ge [version]'1.21.9') {
+        if (($null -eq $pack.min_format) -or ($null -eq $pack.max_format)) {
+            throw "$($Jar.Name) targets Minecraft $CompileTarget, so its pack.mcmeta needs min_format and max_format."
+        }
+    } elseif ($null -eq $pack.pack_format) {
+        throw "$($Jar.Name) targets Minecraft $CompileTarget, so its pack.mcmeta needs pack_format."
+    }
+}
+
 function Assert-ReleaseJar {
     param(
         [string]$Label,
         [string]$Directory,
         [string]$Pattern,
-        [string[]]$RequiredEntries
+        [string[]]$RequiredEntries,
+        [string]$CompileTarget
     )
 
     $jars = Get-ReleaseJar -Directory $Directory -Pattern $Pattern
@@ -55,6 +88,10 @@ function Assert-ReleaseJar {
 
     if ($jar.Length -lt 10KB) {
         throw "$($jar.Name) is unexpectedly small."
+    }
+
+    if ($entries -contains 'pack.mcmeta') {
+        Assert-PackMetadata -Jar $jar -CompileTarget $CompileTarget
     }
 
     Write-Host "$Label artifact verified: $($jar.Name) ($($jar.Length) bytes)"
@@ -100,10 +137,19 @@ foreach ($band in $matrix.bands) {
             }
         }
 
-        Assert-ReleaseJar -Label "$($band.id)/$loaderName" -Directory $directory -Pattern $pattern -RequiredEntries @(
+        $requiredEntries = @(
             $metadata,
             'net/palasitemclear/PalasItemClear.class',
             'net/palasitemclear/server/ServerClearController.class'
         )
+
+        # Forge, NeoForge 1.20.1 (still a Forge fork), and NeoForge before 20.4.45 reject a mod
+        # resource pack without pack.mcmeta and show a loading warning screen on clients.
+        # Fabric and later NeoForge builds generate the metadata themselves.
+        if ($loaderName -eq 'forge' -or ($loaderName -eq 'neoforge' -and $band.id -in @('1.20.1', '1.20.2-1.20.4'))) {
+            $requiredEntries += 'pack.mcmeta'
+        }
+
+        Assert-ReleaseJar -Label "$($band.id)/$loaderName" -Directory $directory -Pattern $pattern -RequiredEntries $requiredEntries -CompileTarget $band.compileTarget
     }
 }
