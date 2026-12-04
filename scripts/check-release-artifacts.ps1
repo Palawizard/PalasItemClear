@@ -100,10 +100,19 @@ foreach ($band in $matrix.bands) {
             }
         }
 
-        Assert-ReleaseJar -Label "$($band.id)/$loaderName" -Directory $directory -Pattern $pattern -RequiredEntries @(
+        $requiredEntries = @(
             $metadata,
             'net/palasitemclear/PalasItemClear.class',
             'net/palasitemclear/server/ServerClearController.class'
         )
+
+        # Forge, and NeoForge 1.20.1 (still a Forge fork), reject a mod resource pack without
+        # pack.mcmeta and show a loading warning screen on clients. Fabric and NeoForge 20.2+
+        # generate the metadata themselves.
+        if ($loaderName -eq 'forge' -or ($loaderName -eq 'neoforge' -and $band.id -eq '1.20.1')) {
+            $requiredEntries += 'pack.mcmeta'
+        }
+
+        Assert-ReleaseJar -Label "$($band.id)/$loaderName" -Directory $directory -Pattern $pattern -RequiredEntries $requiredEntries
     }
 }
