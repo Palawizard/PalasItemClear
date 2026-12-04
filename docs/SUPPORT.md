@@ -43,6 +43,7 @@ NeoForge 20.4.0-20.4.247 cannot open any container for vanilla clients, vanilla 
 
 - Every Minecraft band and loader combination receives a separate JAR.
 - Artifact names use `palas-item-clear-<minecraft>-<loader>-<mod-version>.jar`.
+- Forge JARs and the NeoForge 1.20.1 JAR ship a `pack.mcmeta` in the format of their compile target; without it, clients stop on a mod loading warning screen. Fabric and NeoForge 1.20.2 and newer generate this file themselves. The artifact check and the dedicated-server smoke test fail when it is missing.
 - Source and development-shadow JARs are build outputs, not server release artifacts.
 - Release JARs are built with stable file ordering and without source timestamps.
 - A Git tag matching `v<mod-version>` triggers the release workflow after every band builds and the packaged JARs pass the artifact check. The dedicated-server smoke test runs on demand (`workflow_dispatch`, one job per band) and is part of the release checklist.
