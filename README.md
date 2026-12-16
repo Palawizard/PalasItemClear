@@ -55,7 +55,7 @@ Status: feature-complete; maintained for bug fixes and new Minecraft versions.
 
 ## Installation
 
-1. Download the JAR that matches both your Minecraft version band and server loader from [Modrinth](https://modrinth.com/mod/palas-item-clear), [CurseForge](https://www.curseforge.com/minecraft/mc-mods/palas-item-clear), or [GitHub Releases](https://github.com/Palawizard/PalasItemClear/releases).
+1. Download the JAR that matches both your Minecraft version band and server loader from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/palas-item-clear) or [GitHub Releases](https://github.com/Palawizard/PalasItemClear/releases).
 2. Place it in the server `mods` folder.
 3. Install any companion mods listed for that line in [docs/SUPPORT.md](docs/SUPPORT.md) (Fabric lines require Fabric API).
 4. Start the server once to generate `config/palasitemclear.json`.

@@ -18,20 +18,19 @@
 7. Tag the release: `git tag v<version>` and push the tag.
 
 Pushing a `v*` tag builds, packages, and attaches every artifact to a GitHub release,
-then (once configured) publishes each Minecraft line to Modrinth and CurseForge.
+then (once configured) publishes each Minecraft line to CurseForge.
 
-## Mod-store publishing (one-time setup)
+## CurseForge publishing (one-time setup)
 
-Publishing to Modrinth and CurseForge is automated by the `publish-mods` job, but it
+Publishing to CurseForge is automated by the `publish-mods` job, but it
 stays dormant until you set it up once:
 
-1. Create the project on each site by hand (name, description, logo, categories). Reuse
-   the copy in [store-listing.md](store-listing.md). A project cannot be created over the
-   API, and CurseForge requires a one-time approval.
-2. Add the identifiers as **repository variables**: `MODRINTH_ID` (project slug or id) and
-   `CURSEFORGE_ID` (numeric project id).
-3. Add the credentials as **repository secrets**: `MODRINTH_TOKEN` and `CURSEFORGE_TOKEN`.
+1. Create the project by hand (name, description, logo, categories). Reuse the copy in
+   [store-listing.md](store-listing.md). A project cannot be created over the API, and
+   CurseForge requires a one-time approval.
+2. Add the **repository variable** `CURSEFORGE_ID` (numeric project id).
+3. Add the **repository secret** `CURSEFORGE_TOKEN`.
 
 After that, every `v*` tag publishes one version per Minecraft line and loader (a single
-file each, so every store entry maps to exactly one loader) with the release notes as the
-changelog. Configure only one platform and the other is skipped automatically.
+file each, so every CurseForge entry maps to exactly one loader) with the release notes as
+the changelog.

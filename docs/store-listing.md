@@ -1,20 +1,19 @@
 # Store listing and SEO
 
-Copy-paste source for Modrinth and CurseForge project pages, plus discoverability
+Copy-paste source for the CurseForge project page, plus discoverability
 metadata for search engines and AI assistants. Keep this in sync with the README.
 
 ## Summary (short description)
 
-Use this for the Modrinth "summary" and the CurseForge "summary" fields (both are short,
-single-line). Under 256 characters.
+Use this for the CurseForge "summary" field (short, single-line). Under 256 characters.
 
 ```text
 Server-side item cleaner that removes dropped items on a timer with colored warnings, powerful filters, and a recovery bin to undo mistakes. A modern, configurable ClearLag alternative for Forge, Fabric, and NeoForge from Minecraft 1.20.1 to 26.3.
 ```
 
-## Full description (Modrinth / CurseForge body)
+## Full description (CurseForge body)
 
-Modrinth accepts Markdown directly. On CurseForge, paste into the rich-text editor and
+Paste into the rich-text editor and
 apply headings/lists. This body leads with the primary keywords for search ranking.
 
 ```markdown
@@ -57,16 +56,6 @@ clear items, clear lag, clearlag, clearlagg, item cleaner, dropped item removal,
 ```
 
 ## Platform metadata
-
-### Modrinth
-
-- Project type: **Mod**
-- Environment: **Server** (client: unsupported / not required)
-- Loaders: **Forge, Fabric, NeoForge**
-- Categories: **Management**, **Utility** (not **Optimization**: that tag is for mods that improve performance transparently without changing gameplay; clearing dropped items alters world state, so Modrinth moderation classifies it as Utility/Management)
-- Game versions: 1.20.1 through 26.3 (tag each supported band)
-- License: **MIT**
-- Links: Source and Issues -> this GitHub repository
 
 ### CurseForge
 
