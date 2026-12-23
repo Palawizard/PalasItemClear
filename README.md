@@ -27,7 +27,8 @@ Status: feature-complete; maintained for bug fixes and new Minecraft versions.
 - Reduces server lag caused by accumulating dropped items, like a modern ClearLag alternative
 - Removes only dropped item entities, on the server thread, across loaded server levels
 - Configurable interval with a five-minute default
-- Item, item-tag, dimension, age, custom-name, player-ownership, and player-kill filters
+- Item, item-tag, dimension, age, custom-name, and player-ownership filters
+- Option to keep the drops of mobs killed by players
 - Per-item and per-tag minimum age overrides
 
 ### Warnings and messages
@@ -57,7 +58,7 @@ Status: feature-complete; maintained for bug fixes and new Minecraft versions.
 
 1. Download the JAR that matches both your Minecraft version band and server loader from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/palas-item-clear) or [GitHub Releases](https://github.com/Palawizard/PalasItemClear/releases).
 2. Place it in the server `mods` folder.
-3. Install any companion mods listed for that line in [docs/SUPPORT.md](docs/SUPPORT.md) (Fabric lines require Fabric API).
+3. Install any companion mods listed for that line in [docs/SUPPORT.md](docs/SUPPORT.md) (Fabric lines require Fabric API; 1.20.1 Forge and Fabric also require Architectury API).
 4. Start the server once to generate `config/palasitemclear.json`.
 
 Never reuse a JAR across Minecraft version bands.

@@ -8,7 +8,7 @@ metadata for search engines and AI assistants. Keep this in sync with the README
 Use this for the CurseForge "summary" field (short, single-line). Under 256 characters.
 
 ```text
-Server-side item cleaner that removes dropped items on a timer with colored warnings, powerful filters, and a recovery bin to undo mistakes. A modern, configurable ClearLag alternative for Forge, Fabric, and NeoForge from Minecraft 1.20.1 to 26.3.
+Clear lag mod for servers: removes dropped items on a timer, with chat warnings, filters (tags, dimensions, loot from player kills), and a recovery bin to undo mistakes. A ClearLag alternative for Forge, Fabric, and NeoForge, 1.20.1 to 26.3.
 ```
 
 ## Full description (CurseForge body)
@@ -48,7 +48,7 @@ Players do **not** need to install anything: the mod is server-side only, and va
 
 ## Compatibility
 
-Separate, individually tested builds for Forge, Fabric, and NeoForge, covering every Minecraft band from 1.20.1 to 26.3 with no gaps. Download the file that matches your Minecraft version and loader. Fabric builds require Fabric API.
+Separate, individually tested builds for Forge, Fabric, and NeoForge, covering every Minecraft band from 1.20.1 to 26.3 with no gaps. Download the file that matches your Minecraft version and loader. Fabric builds require Fabric API. The 1.20.1 Forge and Fabric builds also require Architectury API.
 
 ## Keywords
 
@@ -75,14 +75,15 @@ Server-side Minecraft mod that clears dropped items to reduce lag, with warnings
 Repository topics:
 
 ```text
-minecraft, minecraft-mod, forge, fabric, neoforge, server-side, clearlag, clear-lag,
-item-cleaner, anti-lag, performance, server-utility, dropped-items, architectury, java
+minecraft, minecraft-mod, minecraft-server, forge, forge-mod, fabric, fabric-mod, neoforge,
+neoforge-mod, server-side, clearlag, item-cleaner, anti-lag, lag-reduction, performance,
+server-utility, dropped-items, architectury, java
 ```
 
 ## Search-engine and AI notes
 
 - The README, this listing, and the store pages all use the same primary phrasing
-  ("server-side item cleaner", "reduce lag", "ClearLag alternative", explicit version
+  ("clears dropped items" or "removes dropped items", "ClearLag alternative", explicit version
   and loader coverage) so search engines and AI assistants get one consistent answer.
 - Prefer concrete, factual claims (exact versions, loaders, "no client mod required")
   over marketing adjectives; they are easier for models to cite accurately.
