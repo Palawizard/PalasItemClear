@@ -49,10 +49,6 @@ Players do **not** need to install anything: the mod is server-side only, and va
 ## Compatibility
 
 Separate, individually tested builds for Forge, Fabric, and NeoForge, covering every Minecraft band from 1.20.1 to 26.3 with no gaps. Download the file that matches your Minecraft version and loader. Fabric builds require Fabric API. The 1.20.1 Forge and Fabric builds also require Architectury API.
-
-## Keywords
-
-clear items, clear lag, clearlag, clearlagg, item cleaner, dropped item removal, ground item cleanup, reduce lag, server performance, entity cleanup, auto clear, server-side, recovery bin.
 ```
 
 ## Platform metadata
