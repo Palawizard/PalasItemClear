@@ -13,11 +13,12 @@ public record FiltersConfig(
         int minAgeTicks,
         Map<String, Integer> minAgeTicksOverrides,
         boolean excludeNamedItems,
-        boolean excludePlayerOwnedItems
+        boolean excludePlayerOwnedItems,
+        boolean excludePlayerKillDrops
 ) {
     public static final String TAG_PREFIX = "#";
 
     public static FiltersConfig defaults() {
-        return new FiltersConfig(List.of(), List.of(), 0, Map.of(), false, false);
+        return new FiltersConfig(List.of(), List.of(), 0, Map.of(), false, false, false);
     }
 }

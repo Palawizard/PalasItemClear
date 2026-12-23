@@ -87,6 +87,7 @@ tasks.withType(Test).configureEach {
         excludeTestsMatching "net.palasitemclear.bin.RecoveryBinStoreTest.mergesDepositsIntoFullStacksPerOwner"
         excludeTestsMatching "net.palasitemclear.bin.RecoveryBinStoreTest.keepsNonStackableItemsAsSeparateEntries"
         excludeTestsMatching "net.palasitemclear.clear.ClearFilterTest.appliesPerItemMinimumAgeOverGlobalMinimumAge"
+        excludeTestsMatching "net.palasitemclear.clear.ClearFilterTest.keepsPlayerKillDropsOnlyWhenConfigured"
     }
 }
 

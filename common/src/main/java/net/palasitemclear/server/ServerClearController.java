@@ -1,12 +1,15 @@
 package net.palasitemclear.server;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.palasitemclear.PalasItemClear;
 import net.palasitemclear.PlatformPaths;
 import net.palasitemclear.bin.CapturedItem;
@@ -14,6 +17,7 @@ import net.palasitemclear.bin.RecoveryBinStore;
 import net.palasitemclear.clear.ClearFilter;
 import net.palasitemclear.clear.ClearResult;
 import net.palasitemclear.clear.DroppedItemClearer;
+import net.palasitemclear.clear.PlayerKillDrops;
 import net.palasitemclear.config.ConfigHolder;
 import net.palasitemclear.config.ConfigLoader;
 import net.palasitemclear.config.ConfigPersistenceException;
@@ -121,6 +125,30 @@ public final class ServerClearController {
 
         applySchedule(updated);
         firedWarnings.clear();
+    }
+
+    /**
+     * For loaders whose death event lists the drops. Drops spawned before the event are not in that
+     * list: Forge 1.21 and newer do this for the item a fox holds.
+     */
+    public void protectPlayerKillDrops(LivingEntity victim, Collection<ItemEntity> drops) {
+        if (protectsDropsOf(victim)) {
+            PlayerKillDrops.mark(drops);
+            PlayerKillDrops.mark(PlayerKillDrops.findFreshDrops(victim));
+        }
+    }
+
+    /**
+     * For loaders whose death event only names the victim, called once its drops are in the world.
+     */
+    public void protectPlayerKillDrops(LivingEntity victim) {
+        if (protectsDropsOf(victim)) {
+            PlayerKillDrops.mark(PlayerKillDrops.findFreshDrops(victim));
+        }
+    }
+
+    private boolean protectsDropsOf(LivingEntity victim) {
+        return configHolder.get().filters().excludePlayerKillDrops() && PlayerKillDrops.isPlayerKill(victim);
     }
 
     public RecoveryBinStore recoveryBin() {

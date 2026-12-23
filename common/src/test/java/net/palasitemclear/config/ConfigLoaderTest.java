@@ -82,7 +82,24 @@ final class ConfigLoaderTest {
         assertEquals(120, loaded.schedule().intervalSeconds());
         assertEquals("<yellow>Clear in {seconds}s", loaded.messages().warning());
         assertTrue(loaded.filters().minAgeTicksOverrides().isEmpty());
+        assertFalse(loaded.filters().excludePlayerKillDrops());
         assertTrue(Files.readString(configPath).contains("\"minAgeTicksOverrides\": {}"));
+    }
+
+    @Test
+    void readsThePlayerKillDropsOption() throws Exception {
+        Files.writeString(configDirectory.resolve(ConfigConstants.CONFIG_FILE_NAME), """
+                {
+                  "configVersion": 1,
+                  "filters": {
+                    "excludePlayerKillDrops": true
+                  }
+                }
+                """);
+
+        ModConfig loaded = new ConfigLoader(new ConfigHolder()).reload(configDirectory);
+
+        assertTrue(loaded.filters().excludePlayerKillDrops());
     }
 
     @Test

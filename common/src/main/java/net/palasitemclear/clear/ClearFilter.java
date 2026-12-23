@@ -26,6 +26,7 @@ public final class ClearFilter {
     private final Map<TagKey<Item>, Integer> tagMinAgeTicks = new HashMap<>();
     private final boolean excludeNamedItems;
     private final boolean excludePlayerOwnedItems;
+    private final boolean excludePlayerKillDrops;
 
     public ClearFilter(FiltersConfig filters) {
         for (String value : filters.excludedItems()) {
@@ -66,6 +67,7 @@ public final class ClearFilter {
         this.minAgeTicks = filters.minAgeTicks();
         this.excludeNamedItems = filters.excludeNamedItems();
         this.excludePlayerOwnedItems = filters.excludePlayerOwnedItems();
+        this.excludePlayerKillDrops = filters.excludePlayerKillDrops();
     }
 
     public boolean isDimensionExcluded(ServerLevel level) {
@@ -96,6 +98,10 @@ public final class ClearFilter {
         }
 
         if (excludePlayerOwnedItems && item.getOwner() instanceof Player) {
+            return false;
+        }
+
+        if (excludePlayerKillDrops && PlayerKillDrops.isMarked(item)) {
             return false;
         }
 

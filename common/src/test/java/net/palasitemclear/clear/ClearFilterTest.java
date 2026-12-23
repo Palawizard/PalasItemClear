@@ -9,6 +9,8 @@ import java.util.Map;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.Bootstrap;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.palasitemclear.config.FiltersConfig;
@@ -43,11 +45,34 @@ final class ClearFilterTest {
                 600,
                 Map.of("minecraft:wheat_seeds", 100, "#minecraft:logs", 2_400),
                 false,
+                false,
                 false
         ));
 
         assertEquals(100, requiredAgeTicks(filter, Items.WHEAT_SEEDS.getDefaultInstance()));
         assertEquals(600, requiredAgeTicks(filter, Items.COBBLESTONE.getDefaultInstance()));
+    }
+
+    @Test
+    void keepsPlayerKillDropsOnlyWhenConfigured() {
+        ItemEntity markedDrop = droppedBone();
+        PlayerKillDrops.mark(List.of(markedDrop));
+
+        assertFalse(playerKillDropsFilter(true).shouldRemove(markedDrop));
+        assertTrue(playerKillDropsFilter(true).shouldRemove(droppedBone()));
+        assertTrue(playerKillDropsFilter(false).shouldRemove(markedDrop));
+    }
+
+    private static ClearFilter playerKillDropsFilter(boolean excludePlayerKillDrops) {
+        return new ClearFilter(new FiltersConfig(
+                List.of(), List.of(), 0, Map.of(), false, false, excludePlayerKillDrops
+        ));
+    }
+
+    private static ItemEntity droppedBone() {
+        ItemEntity item = new ItemEntity(EntityType.ITEM, null);
+        item.setItem(Items.BONE.getDefaultInstance());
+        return item;
     }
 
     private static int requiredAgeTicks(ClearFilter filter, ItemStack stack) {

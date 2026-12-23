@@ -55,7 +55,8 @@ public final class ConfigValidator {
                         filters.minAgeTicks(),
                         minAgeTicksOverrides,
                         filters.excludeNamedItems(),
-                        filters.excludePlayerOwnedItems()
+                        filters.excludePlayerOwnedItems(),
+                        filters.excludePlayerKillDrops()
                 ),
                 new BinConfig(bin.retentionSeconds() <= 0 ? BinConfig.defaults().retentionSeconds() : bin.retentionSeconds())
         );

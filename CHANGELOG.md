@@ -2,6 +2,12 @@
 
 All notable changes to Pala's Item Clear are documented in this file.
 
+## [0.1.5] - 2026-12-23
+
+### Added
+
+- `filters.excludePlayerKillDrops`: keeps the drops of mobs killed by players out of every clear ([#9](https://github.com/Palawizard/PalasItemClear/issues/9)). It is off by default. Kills are attributed the way Minecraft does it, so projectiles, tamed wolves, and a fall or fire death within five seconds of a player's hit count.
+
 ## [0.1.4] - 2026-12-04
 
 ### Fixed

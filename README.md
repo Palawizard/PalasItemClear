@@ -27,7 +27,7 @@ Status: feature-complete; maintained for bug fixes and new Minecraft versions.
 - Reduces server lag caused by accumulating dropped items, like a modern ClearLag alternative
 - Removes only dropped item entities, on the server thread, across loaded server levels
 - Configurable interval with a five-minute default
-- Item, item-tag, dimension, age, custom-name, and player-ownership filters
+- Item, item-tag, dimension, age, custom-name, player-ownership, and player-kill filters
 - Per-item and per-tag minimum age overrides
 
 ### Warnings and messages

@@ -66,7 +66,7 @@ final class ConfigValidatorTest {
                 1,
                 ScheduleConfig.defaults(),
                 MessagesConfig.defaults(),
-                new FiltersConfig(List.of(), List.of(), -1, Map.of(), false, false),
+                new FiltersConfig(List.of(), List.of(), -1, Map.of(), false, false, false),
                 BinConfig.defaults()
         );
 
@@ -85,6 +85,7 @@ final class ConfigValidatorTest {
                         100,
                         Map.of("minecraft:wheat_seeds", 1_200, "#minecraft:logs", 2_400),
                         true,
+                        true,
                         true
                 ),
                 BinConfig.defaults()
@@ -97,6 +98,7 @@ final class ConfigValidatorTest {
         assertEquals(2_400, config.filters().minAgeTicksOverrides().get("#minecraft:logs"));
         assertTrue(config.filters().excludeNamedItems());
         assertTrue(config.filters().excludePlayerOwnedItems());
+        assertTrue(config.filters().excludePlayerKillDrops());
     }
 
     @Test
@@ -105,7 +107,7 @@ final class ConfigValidatorTest {
                 1,
                 ScheduleConfig.defaults(),
                 MessagesConfig.defaults(),
-                new FiltersConfig(List.of("Minecraft:Diamond"), List.of(), 0, Map.of(), false, false),
+                new FiltersConfig(List.of("Minecraft:Diamond"), List.of(), 0, Map.of(), false, false, false),
                 BinConfig.defaults()
         );
 
@@ -131,7 +133,7 @@ final class ConfigValidatorTest {
                 1,
                 ScheduleConfig.defaults(),
                 MessagesConfig.defaults(),
-                new FiltersConfig(List.of(), List.of(), 0, null, false, false),
+                new FiltersConfig(List.of(), List.of(), 0, null, false, false, false),
                 BinConfig.defaults()
         ));
 
@@ -144,7 +146,7 @@ final class ConfigValidatorTest {
                 1,
                 ScheduleConfig.defaults(),
                 MessagesConfig.defaults(),
-                new FiltersConfig(List.of(), List.of(), 0, Map.of("minecraft:wheat_seeds", -1), false, false),
+                new FiltersConfig(List.of(), List.of(), 0, Map.of("minecraft:wheat_seeds", -1), false, false, false),
                 BinConfig.defaults()
         );
 
@@ -157,14 +159,14 @@ final class ConfigValidatorTest {
                 1,
                 ScheduleConfig.defaults(),
                 MessagesConfig.defaults(),
-                new FiltersConfig(List.of("#tools"), List.of(), 0, Map.of(), false, false),
+                new FiltersConfig(List.of("#tools"), List.of(), 0, Map.of(), false, false, false),
                 BinConfig.defaults()
         );
         ModConfig dimensionTag = new ModConfig(
                 1,
                 ScheduleConfig.defaults(),
                 MessagesConfig.defaults(),
-                new FiltersConfig(List.of(), List.of("#minecraft:the_end"), 0, Map.of(), false, false),
+                new FiltersConfig(List.of(), List.of("#minecraft:the_end"), 0, Map.of(), false, false, false),
                 BinConfig.defaults()
         );
 

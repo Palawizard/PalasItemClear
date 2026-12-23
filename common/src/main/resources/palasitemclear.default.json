@@ -13,7 +13,8 @@
     "excludedDimensions": [],
     "minAgeTicks": 0,
     "excludeNamedItems": false,
-    "excludePlayerOwnedItems": false
+    "excludePlayerOwnedItems": false,
+    "excludePlayerKillDrops": false
   },
   "bin": {
     "retentionSeconds": 120

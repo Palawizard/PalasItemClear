@@ -30,14 +30,14 @@ Players do **not** need to install anything: the mod is server-side only, and va
 - **Reduce server lag** caused by piles of dropped item entities on the ground.
 - **Fair warnings** so players can pick up loot before a clear: colored chat messages at 60, 30, and 5 seconds (all configurable).
 - **Recovery bin** to undo mistakes: recently cleared items are kept briefly in memory and can be restored through a vanilla chest interface, with optional per-player filtering.
-- **Precise control** with filters by item, dimension, item age, custom name, and player ownership.
+- **Precise control** with filters by item, dimension, item age, custom name, player ownership, and mobs killed by players.
 - **No client mod required.** One less thing for your players to install.
 
 ## Features
 
 - Automatic item clearing on a configurable timer (five minutes by default)
 - Colored, configurable warning messages (MiniMessage-style formatting)
-- Filters: excluded items, excluded dimensions, minimum age, named items, player-owned items
+- Filters: excluded items, excluded dimensions, minimum age, named items, player-owned items, drops of mobs killed by players
 - In-game admin commands: status, next clear, clear now, pause, resume, reset, reload, live settings
 - Recovery bin: `/palasitemclear bin [player]` opens a chest to restore recently cleared items
 - Safe by design: runs on the server thread, only touches loaded levels, and never removes inventories, blocks, or non-item entities

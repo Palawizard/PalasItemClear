@@ -67,7 +67,8 @@ NeoForge 20.4.0-20.4.247 cannot open any container for vanilla clients, vanilla 
     "minAgeTicks": 0,
     "minAgeTicksOverrides": { "minecraft:wheat_seeds": 1200, "#minecraft:logs": 2400 },
     "excludeNamedItems": false,
-    "excludePlayerOwnedItems": false
+    "excludePlayerOwnedItems": false,
+    "excludePlayerKillDrops": false
   },
   "bin": {
     "retentionSeconds": 120
@@ -85,8 +86,11 @@ NeoForge 20.4.0-20.4.247 cannot open any container for vanilla clients, vanilla 
 | `filters.minAgeTicksOverrides` | Per-item or per-tag minimum age that replaces `minAgeTicks` for matching items, lower or higher. An item ID wins over tags; when several tags match, the longest age applies. |
 | `filters.excludeNamedItems` | Keep items whose entity or stack has a custom name. |
 | `filters.excludePlayerOwnedItems` | Keep items dropped by a player who is currently loaded in the world. Items thrown by mobs (piglin bartering, villagers, allays) are cleared. |
+| `filters.excludePlayerKillDrops` | Keep the drops of mobs killed by players. Off by default. See below for what counts as a player kill. |
 
 Tag names come from the game and the loader, so they differ between platforms: vanilla tags such as `#minecraft:logs` work everywhere, while shared tool tags are `#forge:tools` on Forge 1.20.1 and `#c:tools` on newer Forge, NeoForge, and Fabric lines. A tag that does not exist simply matches nothing.
+
+With `excludePlayerKillDrops` on, the mod marks mob drops as they appear, so the option covers kills made after it is turned on. It follows Minecraft's own kill credit: melee, projectiles, tamed wolves, and mobs that die from something else (a fall, fire) within five seconds of a player's hit. Items dropped by players who die and the lead of a leashed mob are not covered. Fake players created by other mods count as players. Kept drops are never cleared, by the timer or by `/palasitemclear clear`, and still despawn on Minecraft's own timer (five minutes for most items). When two stacks merge on the ground, the larger one absorbs the other and keeps its own state, so a kept drop that merges into a larger unmarked stack can be cleared.
 
 The recovery bin records the player who dropped each item, using only online players and the server's local user cache (`usercache.json`). It never queries Mojang's profile service during a clear.
 
