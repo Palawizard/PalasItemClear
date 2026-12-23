@@ -128,11 +128,13 @@ public final class ServerClearController {
     }
 
     /**
-     * For loaders whose death event lists the drops.
+     * For loaders whose death event lists the drops. Drops spawned before the event are not in that
+     * list: Forge 1.21 and newer do this for the item a fox holds.
      */
     public void protectPlayerKillDrops(LivingEntity victim, Collection<ItemEntity> drops) {
         if (protectsDropsOf(victim)) {
             PlayerKillDrops.mark(drops);
+            PlayerKillDrops.mark(PlayerKillDrops.findFreshDrops(victim));
         }
     }
 

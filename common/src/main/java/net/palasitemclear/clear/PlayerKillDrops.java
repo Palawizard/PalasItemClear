@@ -32,9 +32,9 @@ public final class PlayerKillDrops {
     }
 
     /**
-     * Finds the items a mob has just dropped, for loaders whose death event does not list them. Items
-     * that have not ticked yet were spawned during the current tick. {@code ItemEntity.getAge()} cannot
-     * tell: a nether star starts at a negative age.
+     * Finds the items a mob has just dropped into the world. Items that have not ticked yet were spawned
+     * during the current tick. {@code ItemEntity.getAge()} cannot tell: a nether star starts at a
+     * negative age.
      */
     public static List<ItemEntity> findFreshDrops(LivingEntity victim) {
         return victim.level().getEntitiesOfClass(
