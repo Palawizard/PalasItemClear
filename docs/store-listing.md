@@ -83,7 +83,7 @@ server-utility, dropped-items, architectury, java
 ## Search-engine and AI notes
 
 - The README, this listing, and the store pages all use the same primary phrasing
-  ("server-side item cleaner", "reduce lag", "ClearLag alternative", explicit version
+  ("clears dropped items" or "removes dropped items", "ClearLag alternative", explicit version
   and loader coverage) so search engines and AI assistants get one consistent answer.
 - Prefer concrete, factual claims (exact versions, loaders, "no client mod required")
   over marketing adjectives; they are easier for models to cite accurately.
