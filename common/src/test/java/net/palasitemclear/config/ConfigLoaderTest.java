@@ -87,6 +87,22 @@ final class ConfigLoaderTest {
     }
 
     @Test
+    void readsThePlayerKillDropsOption() throws Exception {
+        Files.writeString(configDirectory.resolve(ConfigConstants.CONFIG_FILE_NAME), """
+                {
+                  "configVersion": 1,
+                  "filters": {
+                    "excludePlayerKillDrops": true
+                  }
+                }
+                """);
+
+        ModConfig loaded = new ConfigLoader(new ConfigHolder()).reload(configDirectory);
+
+        assertTrue(loaded.filters().excludePlayerKillDrops());
+    }
+
+    @Test
     void persistDoesNotUpdateMemoryWhenTheWriteFails() throws Exception {
         ConfigHolder holder = new ConfigHolder();
         ConfigLoader loader = new ConfigLoader(holder);
