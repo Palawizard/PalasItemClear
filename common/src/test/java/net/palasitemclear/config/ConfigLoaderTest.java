@@ -82,6 +82,7 @@ final class ConfigLoaderTest {
         assertEquals(120, loaded.schedule().intervalSeconds());
         assertEquals("<yellow>Clear in {seconds}s", loaded.messages().warning());
         assertTrue(loaded.filters().minAgeTicksOverrides().isEmpty());
+        assertFalse(loaded.filters().excludePlayerKillDrops());
         assertTrue(Files.readString(configPath).contains("\"minAgeTicksOverrides\": {}"));
     }
 

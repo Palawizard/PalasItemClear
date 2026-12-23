@@ -10,6 +10,7 @@ ext.modernizeSharedSourceLine = { String line ->
             .replace('.getGameProfile().getName()', '.getGameProfile().name()')
             .replace('profile.getName()', 'profile.name()')
             .replace('level.dimension().location()', 'level.dimension().identifier()')
+            .replace('item.getTags()', 'item.entityTags()')
             .replace('player.serverLevel().getServer()', 'player.level().getServer()')
             .replace('import net.minecraft.world.inventory.ClickType;', 'import net.minecraft.world.inventory.ContainerInput;')
             .replace('ClickType', 'ContainerInput')
@@ -20,4 +21,6 @@ ext.modernizeSharedTestLine = { String line ->
     modernizeSharedSourceLine(line)
             .replace('new ItemStack(Items.DIAMOND, 8)', 'Items.DIAMOND.getDefaultInstance().copyWithCount(8)')
             .replace('new ItemStack(Items.COBBLESTONE)', 'Items.COBBLESTONE.getDefaultInstance()')
+            .replace('import net.minecraft.world.entity.EntityType;', 'import net.minecraft.world.entity.EntityTypes;')
+            .replace('EntityType.ITEM', 'EntityTypes.ITEM')
 }
